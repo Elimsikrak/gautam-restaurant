@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "gautam-restaurant",
+    "slug": "gautam-restaurant",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "gautamrestaurant",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "updates": {
+      "enabled": false,
+      "fallbackToCacheTimeout": 0,
+      "checkAutomatically": "NEVER"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE"
+      },
+      "package": "com.anonymous.gautamrestaurant"
+    },
+    "web": {
+      "output": "static"
+    },
+    "experiments": {
+      "reactCompiler": true
+    },
+    "plugins": [
+      "expo-image",
+      "expo-status-bar",
+      "expo-router"
+    ]
+  }
+}
