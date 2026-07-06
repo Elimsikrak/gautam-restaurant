@@ -14,7 +14,8 @@ import {
   User,
   X,
 } from "lucide-react-native";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { waiterApi } from "../../src/navigation/api/api";
 import PaymentModal from "./PaymentModal";
 
 import {
@@ -40,10 +41,29 @@ export default function WaiterDashboard({ navigation }: { navigation?: any }) {
     "dashboard",
   );
 
-  // Payment modal (connects the dashboard Payment button to the existing PaymentModal component)
   const [isPaymentModalVisible, setIsPaymentModalVisible] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+
+  // Explicitly typing this state as a string to avoid strict type casting errors
+  const [restaurantName, setRestaurantName] = useState<string>("Loading...");
+
+  useEffect(() => {
+    waiterApi
+      .getCurrentTenant()
+      .then((tenantData: any) => {
+        console.log("Database connection successful!", tenantData);
+        if (tenantData && tenantData.name) {
+          setRestaurantName(String(tenantData.name));
+        } else {
+          setRestaurantName("Ready to serve great food");
+        }
+      })
+      .catch((error: any) => {
+        console.error("Vercel backend connection error:", error);
+        setRestaurantName("Offline Mode");
+      });
+  }, []);
 
   const categories = [
     { name: "Menu and Category", path: "/Waiter/MenuCatalog" },
@@ -58,7 +78,8 @@ export default function WaiterDashboard({ navigation }: { navigation?: any }) {
 
   const handleCategoryPress = (path: string) => {
     setIsMenuOpen(false);
-    router.push(path);
+    // Explicit type conversion to any prevents dynamic router compilation bugs
+    router.push(path as any);
   };
 
   return (
@@ -127,7 +148,6 @@ export default function WaiterDashboard({ navigation }: { navigation?: any }) {
                     <ChevronRight color="#757575" size={18} />
                   </TouchableOpacity>
                 ))}
-
                 {/* Log Out */}
                 <TouchableOpacity
                   style={styles.logoutButton}
@@ -172,9 +192,7 @@ export default function WaiterDashboard({ navigation }: { navigation?: any }) {
         </TouchableOpacity>
         <View style={styles.headerTitleContainer}>
           <Text style={styles.headerTitle}>Waiter Dashboard</Text>
-          <Text style={styles.headerSubtitle}>
-            Ready to serve great food 🍽️
-          </Text>
+          <Text style={styles.headerSubtitle}>{restaurantName} 🍽️</Text>
         </View>
       </View>
 
@@ -194,7 +212,7 @@ export default function WaiterDashboard({ navigation }: { navigation?: any }) {
         <View style={styles.grid}>
           <TouchableOpacity
             style={[styles.card, styles.purpleCard]}
-            onPress={() => router.push("/Waiter/OrderCart")}
+            onPress={() => router.push("/Waiter/OrderCart" as any)}
           >
             <ShoppingCart color="#FFFFFF" size={32} style={styles.cardIcon} />
             <Text style={styles.cardText}>New Order</Text>
@@ -202,7 +220,7 @@ export default function WaiterDashboard({ navigation }: { navigation?: any }) {
 
           <TouchableOpacity
             style={[styles.card, styles.blueCard]}
-            onPress={() => router.push("/Waiter/Orders")}
+            onPress={() => router.push("/Waiter/Orders" as any)}
           >
             <ClipboardList color="#FFFFFF" size={32} style={styles.cardIcon} />
             <Text style={styles.cardText}>Active Orders</Text>
@@ -218,7 +236,7 @@ export default function WaiterDashboard({ navigation }: { navigation?: any }) {
 
           <TouchableOpacity
             style={[styles.card, styles.purpleCard]}
-            onPress={() => router.push("/Waiter/ManageTables")}
+            onPress={() => router.push("/Waiter/ManageTables" as any)}
           >
             <Calendar color="#FFFFFF" size={32} style={styles.cardIcon} />
             <Text style={styles.cardText}>Manage Tables</Text>
@@ -228,7 +246,7 @@ export default function WaiterDashboard({ navigation }: { navigation?: any }) {
         <View style={styles.centerCardContainer}>
           <TouchableOpacity
             style={[styles.card, styles.blueCard, styles.centerCard]}
-            onPress={() => router.push("/Waiter/MenuCatalog")}
+            onPress={() => router.push("/Waiter/MenuCatalog" as any)}
           >
             <BookOpen color="#FFFFFF" size={32} style={styles.cardIcon} />
             <Text style={styles.cardText}>Categorized menu</Text>
@@ -240,7 +258,7 @@ export default function WaiterDashboard({ navigation }: { navigation?: any }) {
       <View style={styles.bottomNav}>
         <TouchableOpacity
           style={styles.navItem}
-          onPress={() => router.push("/Waiter/ManageTables")}
+          onPress={() => router.push("/Waiter/ManageTables" as any)}
         >
           <LayoutGrid color="#FFFFFF" size={24} />
           <Text style={styles.navText}>Tables</Text>
@@ -248,7 +266,7 @@ export default function WaiterDashboard({ navigation }: { navigation?: any }) {
 
         <TouchableOpacity
           style={styles.navItem}
-          onPress={() => router.push("/Waiter/MenuCatalog")}
+          onPress={() => router.push("/Waiter/MenuCatalog" as any)}
         >
           <BookOpen color="#FFFFFF" size={24} />
           <Text style={styles.navText}>Menus</Text>
@@ -256,7 +274,7 @@ export default function WaiterDashboard({ navigation }: { navigation?: any }) {
 
         <TouchableOpacity
           style={styles.navItem}
-          onPress={() => router.push("/Waiter/Orders")}
+          onPress={() => router.push("/Waiter/Orders" as any)}
         >
           <ClipboardList color="#FFFFFF" size={24} />
           <Text style={styles.navText}>Orders</Text>
@@ -264,7 +282,7 @@ export default function WaiterDashboard({ navigation }: { navigation?: any }) {
 
         <TouchableOpacity
           style={styles.navItem}
-          onPress={() => router.push("/Waiter/Profile")}
+          onPress={() => router.push("/Waiter/Profile" as any)}
         >
           <User color="#FFFFFF" size={24} />
           <Text style={styles.navText}>Profile</Text>

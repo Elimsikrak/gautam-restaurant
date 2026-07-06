@@ -108,7 +108,7 @@ export default function KitchenDashboard({ navigation }: any) {
       <View style={styles.bottomBar}>
         <TouchableOpacity
           style={styles.bottomTab}
-          onPress={() => router.push("/Kitchen/Orders")}
+          onPress={() => router.push("/Kitchen/orders")}
         >
           <Ionicons name="document-text-outline" size={22} color="#FFF" />
           <Text style={styles.bottomTabTextActive}>Orders</Text>

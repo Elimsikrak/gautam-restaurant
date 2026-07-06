@@ -26,10 +26,6 @@
     "experiments": {
       "reactCompiler": true
     },
-    "plugins": [
-      "expo-image",
-      "expo-status-bar",
-      "expo-router"
-    ]
+    "plugins": ["expo-router"]
   }
 }
